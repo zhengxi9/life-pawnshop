@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>人生当铺</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 导航栏：原小程序默认导航栏，样式配置来自 app.json window，标题来自 index.json navigationBarTitleText -->
+  <div class="nav-bar">
+    <span class="nav-bar-title">人生当铺 · 开局选牌</span>
+  </div>
+
+  <!-- 页面：index（原 pages/index/index.wxml，结构 1:1 平移） -->
+  <div class="page page--active" id="page-index">
+    <div class="container">
+
+      <!-- 封面 -->
+      <div class="cover">
+        <div class="cover-seal">
+          <span class="cover-seal-text">典</span>
+        </div>
+        <div class="cover-title">人生当铺</div>
+        <div class="cover-subtitle">一纸当票 · 典当岁月 · 守住本心</div>
+        <div class="cover-line"></div>
+      </div>
+
+      <!-- 进度条 -->
+      <div class="progress-bar card">
+        <span class="progress-text">已选底牌 <span class="count" id="selectedCount">0</span> / 10</span>
+        <span class="redraw-btn" id="redrawBtn">换一批</span>
+      </div>
+
+      <!-- 提示 -->
+      <div class="tip">从 20 张牌中点选 10 张作为初始底牌，选满 10 张后方可开局。</div>
+
+      <!-- 卡牌网格（原 wx:for="{{pool}}"，由 script.js 渲染，bindtap="onTapCard" 由事件委托实现） -->
+      <div class="card-grid" id="cardGrid"></div>
+
+      <!-- 操作区 -->
+      <div class="actions">
+        <button class="btn-primary" id="startBtn" disabled>选满 10 张后开始</button>
+        <button class="btn-secondary" id="rulesBtn">查看规则</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 页面：game（原 pages/game/game.wxml，结构 1:1 平移；动态区块由 script.js 渲染） -->
+  <div class="page" id="page-game">
+    <div class="container">
+
+      <!-- 顶部状态栏：阶段进度 + 底牌数量 -->
+      <div class="status-bar card">
+        <div class="status-left">
+          <div class="stage-name" id="stageName"></div>
+          <div class="stage-range" id="stageRange"></div>
+        </div>
+        <div class="status-right">
+          <div class="stage-progress" id="stageProgress"></div>
+          <div class="hand-count" id="handCount"></div>
+        </div>
+      </div>
+
+      <!-- 当前底牌展示（原 wx:for="{{hand}}"，由 script.js 渲染） -->
+      <div class="hand-section card">
+        <div class="section-title">你的人生底牌</div>
+        <div class="hand-grid" id="handGrid"></div>
+      </div>
+
+      <!-- 当前挫折牌（原 wx:if="{{currentEvent}}"，由 script.js 渲染） -->
+      <div id="gameEventMount"></div>
+
+      <!-- 人生历程：接受并留下的挫折牌（原 wx:if="{{acceptedList.length > 0}}"，由 script.js 渲染） -->
+      <div id="gameJourneyMount"></div>
+
+      <!-- 操作区（原 wx:if="{{currentEvent}}"，由 script.js 渲染） -->
+      <div id="gameActionsMount"></div>
+
+      <!-- 放弃本局 -->
+      <div class="footer-link">
+        <span id="quitLink">放弃本局，重新开始</span>
+      </div>
+
+      <!-- 拒绝代价选择弹窗（原 wx:if="{{showRefuseModal}}"，由 script.js 渲染） -->
+      <div id="refuseModalMount"></div>
+
+    </div>
+  </div>
+
+  <!-- 页面：result（原 pages/result/result.wxml，结构 1:1 平移；动态区块由 script.js 渲染） -->
+  <div class="page" id="page-result">
+    <div class="container">
+
+      <!-- 顶部总览 -->
+      <div class="header card">
+        <div class="title">人生结算</div>
+        <div class="subtitle">五阶段已过，回望你这局人生守住了什么</div>
+        <div class="summary">
+          <span>最终底牌</span>
+          <span class="summary-count" id="resultSummaryCount">0</span>
+          <span>张</span>
+        </div>
+      </div>
+
+      <!-- 最终底牌（由 script.js 渲染） -->
+      <div class="section card">
+        <div class="section-title">最终底牌</div>
+        <div class="hand-grid" id="finalHandGrid"></div>
+      </div>
+
+      <!-- 对比：守住 / 舍弃（由 script.js 渲染） -->
+      <div class="compare">
+        <div class="section card compare-col">
+          <div class="section-title kept-title">守住</div>
+          <div class="hand-grid" id="keptGrid"></div>
+        </div>
+        <div class="section card compare-col">
+          <div class="section-title lost-title">舍弃</div>
+          <div class="hand-grid" id="lostGrid"></div>
+        </div>
+      </div>
+
+      <!-- 承受的苦难：接受并留下的挫折牌（原 wx:if="{{accepted.length > 0}}"，由 script.js 渲染） -->
+      <div id="resultJourneyMount"></div>
+
+      <!-- 复盘文案 -->
+      <div class="section card recap">
+        <div class="section-title">人生复盘</div>
+        <div class="recap-text" id="recapText"></div>
+      </div>
+
+      <!-- 操作区 -->
+      <div class="actions">
+        <button class="btn-primary" id="restartBtn">重新开局</button>
+        <button class="btn-secondary" id="resultRulesBtn">查看规则</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 页面：rules（原 pages/rules/rules.wxml，纯静态展示 1:1 平移） -->
+  <div class="page" id="page-rules">
+    <div class="container">
+
+      <div class="header card">
+        <div class="title">规则说明</div>
+        <div class="subtitle">人生当铺 · 一局人生，一纸当票</div>
+      </div>
+
+      <div class="section card">
+        <div class="section-title">一、开局选牌</div>
+        <div class="para">系统从 65 个性格品质词中，随机抽取 20 张牌供你挑选。</div>
+        <div class="para">你需从中点选 10 张作为"人生底牌"，选满 10 张后方可正式开局。不满足 10 张时，开始按钮不可用。</div>
+      </div>
+
+      <div class="section card">
+        <div class="section-title">二、五阶段进行</div>
+        <div class="para">人生分为五个阶段，按顺序依次经历：</div>
+        <div class="stage-list">
+          <div class="stage-item">童年（0-18 岁）</div>
+          <div class="stage-item">青年（18-35 岁）</div>
+          <div class="stage-item">中年（35-50 岁）</div>
+          <div class="stage-item">壮年（50-60 岁）</div>
+          <div class="stage-item">迟暮（60 岁以上）</div>
+        </div>
+        <div class="para">每个阶段会随机抽到一张该阶段的"挫折牌"，你需要做出选择。</div>
+      </div>
+
+      <div class="section card">
+        <div class="section-title">三、挫折二选一</div>
+
+        <div class="choice-block">
+          <div class="choice-title choice-accept">接受</div>
+          <div class="para">接受即"无损失承受"：你的底牌数量不会减少，也无需弃牌。这一挫折会被记入"已历事件"，随后出现"下一步"按钮，点击进入下一阶段。</div>
+        </div>
+
+        <div class="choice-block">
+          <div class="choice-title choice-refuse">拒绝</div>
+          <div class="para">系统弹出选择框，你需要从当前底牌中自由点选任意 2 张，作为拒绝的代价将其移除。不限制底牌种类，凭你心意取舍。</div>
+          <div class="para">移除完毕后，这一挫折同样记入"已历事件"，随后出现"下一步"按钮。</div>
+          <div class="para">注意：当底牌数量不足 2 张时，拒绝按钮将被禁用，此时只能选择接受。</div>
+        </div>
+      </div>
+
+      <div class="section card">
+        <div class="section-title">四、结算复盘</div>
+        <div class="para">五个阶段全部结束后进入结算页，展示：</div>
+        <div class="para">1. 你的最终底牌列表；</div>
+        <div class="para">2. 与开局 10 张底牌的对比，分为"守住"与"舍弃"两部分；</div>
+        <div class="para">3. 一段固定模板的复盘文案，引导你回顾这一局人生的取舍与自我。</div>
+      </div>
+
+      <div class="section card note-card">
+        <div class="section-title">温馨提示</div>
+        <div class="para">本程序为纯前端单机版，无后端、无网络请求，游戏进度仅保存在本机缓存中。清除缓存或卸载后，进度将无法恢复。</div>
+        <div class="para">本项目仅个人学习用途，非官方。</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary nav-btn" id="rulesBackBtn">返回开局</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 通用确认弹窗挂载点（原 wx.showModal 的等价实现） -->
+  <div id="modalMount"></div>
+
+  <!-- 轻提示（原 wx.showToast，icon:'none' 的等价实现） -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

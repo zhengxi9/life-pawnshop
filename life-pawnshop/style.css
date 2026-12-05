@@ -1,0 +1,837 @@
+/* style.css —— 《人生当铺》H5 版样式
+   平移自 app.wxss（全局）与 pages/index/index.wxss（首页/选牌页），
+   单位换算：750rpx = 100vw，即 1rpx = 0.133333vw，视觉样式保持原样。
+   配色：暖棕褐系，无蓝色。 */
+
+/* ============ 基础重置（H5 平台适配：原小程序元素默认 border-box） ============ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: 44px; /* 为顶部导航栏留位 */
+  background-color: #f5f1e8;
+  color: #4a3a22;
+  font-size: 4vw;
+  line-height: 1.6;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ============ 导航栏（原小程序默认导航栏：app.json window + index.json 标题） ============ */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: #3a2a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.nav-bar-title {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+/* ============ 页面容器（原小程序多页面流转 → div 显示/隐藏） ============ */
+.page {
+  display: none;
+}
+
+.page--active {
+  display: block;
+}
+
+.container {
+  min-height: calc(100vh - 44px);
+  box-sizing: border-box;
+  padding: 4.2667vw 3.7333vw 8.5333vw;
+}
+
+/* ============ 通用卡片（原 app.wxss .card） ============ */
+.card {
+  background: #fffdf7;
+  border: 0.2667vw solid #e3dccb;
+  border-radius: 2.6667vw;
+  padding: 3.7333vw 3.2vw;
+  box-shadow: 0 0.5333vw 2.1333vw rgba(43, 43, 58, 0.06);
+}
+
+/* ============ 通用主按钮（原 app.wxss .btn-primary） ============ */
+.btn-primary {
+  background: #8a6d3b;
+  color: #fffdf7;
+  border-radius: 6.4vw;
+  padding: 3.2vw 0;
+  text-align: center;
+  font-size: 4.2667vw;
+  font-weight: 600;
+  letter-spacing: 0.5333vw;
+}
+
+.btn-primary[disabled] {
+  background: #c9bfae;
+  color: #f5f1e8;
+}
+
+/* ============ 次级按钮（原 app.wxss .btn-secondary） ============ */
+.btn-secondary {
+  background: transparent;
+  color: #8a6d3b;
+  border: 0.2667vw solid #8a6d3b;
+  border-radius: 6.4vw;
+  padding: 2.9333vw 0;
+  text-align: center;
+  font-size: 4vw;
+}
+
+/* ============ 封面（原 pages/index/index.wxss） ============ */
+.container {
+  padding-top: 4.2667vw;
+}
+
+/* 封面：暖棕褐渐变 + 双径向暖光 */
+.cover {
+  position: relative;
+  margin: -4.2667vw -3.7333vw 3.7333vw;
+  padding: 7.4667vw 5.3333vw 5.8667vw;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 140, 50, 0.4), transparent 52%),
+    radial-gradient(circle at 85% 90%, rgba(180, 90, 40, 0.25), transparent 55%),
+    linear-gradient(160deg, #4a2418 0%, #7a4a2a 55%, #5c3420 100%);
+}
+
+/* 封面顶部柔光 */
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -8vw;
+  left: -5.3333vw;
+  right: -5.3333vw;
+  height: 29.3333vw;
+  background: radial-gradient(ellipse at center, rgba(245, 230, 200, 0.10), transparent 70%);
+  pointer-events: none;
+}
+
+/* 当铺印章 */
+.cover-seal {
+  position: relative;
+  width: 12.8vw;
+  height: 12.8vw;
+  margin: 0 auto 3.7333vw;
+  border-radius: 50%;
+  background: #7a2418;
+  border: 4px solid rgba(255, 210, 150, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.8vw 2.4vw rgba(0, 0, 0, 0.28);
+}
+
+.cover-seal-text {
+  color: #f5e6c8;
+  font-size: 6.4vw;
+  font-weight: 700;
+}
+
+.cover-title {
+  position: relative;
+  color: #f5e6c8;
+  font-size: 8vw;
+  font-weight: 700;
+  letter-spacing: 1.6vw;
+  text-shadow: 0 0.2667vw 1.0667vw rgba(0, 0, 0, 0.35);
+}
+
+.cover-subtitle {
+  position: relative;
+  margin-top: 1.8667vw;
+  color: #d8c4a0;
+  font-size: 3.4667vw;
+  letter-spacing: 0.5333vw;
+}
+
+.cover-line {
+  position: relative;
+  width: 11.7333vw;
+  height: 0.5333vw;
+  margin: 3.7333vw auto 2.4vw;
+  background: rgba(216, 196, 160, 0.5);
+  border-radius: 0.2667vw;
+}
+
+.cover-version {
+  position: relative;
+  color: #b09a72;
+  font-size: 2.9333vw;
+  letter-spacing: 0.2667vw;
+}
+
+/* ============ 进度条 ============ */
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3.2vw;
+}
+
+.progress-text {
+  font-size: 3.7333vw;
+  color: #5a4a2a;
+}
+
+.count {
+  color: #b06a2a;
+  font-weight: 700;
+  font-size: 4.2667vw;
+}
+
+.redraw-btn {
+  color: #8a6d3b;
+  border: 0.2667vw solid #d8c9a8;
+  border-radius: 4vw;
+  padding: 0.8vw 2.6667vw;
+  font-size: 3.2vw;
+}
+
+/* ============ 提示 ============ */
+.tip {
+  font-size: 3.2vw;
+  color: #9a8a6a;
+  margin: 1.0667vw 0.5333vw 3.2vw;
+  line-height: 1.6;
+}
+
+/* ============ 卡牌网格：竖屏下每行 4 张 ============ */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.trait-card {
+  position: relative;
+  width: calc(50% - 2.1333vw);
+  margin-bottom: 2.1333vw;
+  background: #fffdf7;
+  border: 0.2667vw solid #e3dccb;
+  border-radius: 2.4vw;
+  padding: 3.7333vw 0 3.2vw;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.trait-card--on {
+  background: #fff4e2;
+  border-color: #b06a2a;
+  box-shadow: 0 0.5333vw 2.1333vw rgba(176, 106, 42, 0.18);
+}
+
+.trait-keyword {
+  font-size: 4.8vw;
+  font-weight: 600;
+  color: #4a3a1a;
+}
+
+.trait-card--on .trait-keyword {
+  color: #8a4a1a;
+}
+
+.trait-mark {
+  position: absolute;
+  top: -1.3333vw;
+  right: -1.3333vw;
+  background: #b06a2a;
+  color: #fffdf7;
+  font-size: 2.6667vw;
+  padding: 0.5333vw 1.6vw;
+  border-radius: 2.6667vw;
+}
+
+/* ============ 操作区 ============ */
+.actions {
+  margin-top: 4.2667vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.actions button {
+  margin-bottom: 2.6667vw;
+}
+
+.actions button:last-child {
+  margin-bottom: 0;
+}
+
+/* ============ 轻提示（原 wx.showToast，icon:'none'） ============ */
+.toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  font-size: 3.2vw;
+  padding: 1.6vw 3.2vw;
+  border-radius: 1.6vw;
+  max-width: 80%;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 200;
+}
+
+.toast--show {
+  opacity: 1;
+}
+
+/* ============ 人生历程 / 已留挫折牌（原 app.wxss 全局共享样式，游戏页与结算页共用） ============ */
+.journey-section {
+  margin-top: 3.2vw;
+}
+
+.journey-list {
+  margin-top: 2.1333vw;
+}
+
+.journey-item {
+  background: #f8f2e4;
+  border: 0.2667vw solid #e6dcc6;
+  border-radius: 1.8667vw;
+  padding: 2.4vw 2.6667vw;
+  margin-bottom: 2.1333vw;
+}
+
+.journey-item:last-child {
+  margin-bottom: 0;
+}
+
+.journey-name {
+  font-size: 4vw;
+  font-weight: 600;
+  color: #8a4a1a;
+}
+
+.journey-desc {
+  margin-top: 1.0667vw;
+  font-size: 3.4667vw;
+  color: #6a5a3a;
+  line-height: 1.6;
+}
+
+/* ============ 游戏页（原 pages/game/game.wxss，按页面作用域避免与结算页同名类冲突） ============ */
+#page-game .container {
+  padding-top: 3.2vw;
+}
+
+/* 顶部状态栏 */
+#page-game .status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3.2vw;
+}
+
+#page-game .status-left {
+  display: flex;
+  flex-direction: column;
+}
+
+#page-game .stage-name {
+  font-size: 5.0667vw;
+  font-weight: 700;
+  color: #5a4a2a;
+}
+
+#page-game .stage-range {
+  margin-top: 0.5333vw;
+  font-size: 3.2vw;
+  color: #9a8a6a;
+}
+
+#page-game .status-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+#page-game .stage-progress {
+  font-size: 3.4667vw;
+  color: #8a6d3b;
+  font-weight: 600;
+}
+
+#page-game .hand-count {
+  margin-top: 0.8vw;
+  font-size: 3.4667vw;
+  color: #9a8a6a;
+}
+
+/* 底牌展示 */
+#page-game .section-title {
+  font-size: 3.7333vw;
+  font-weight: 600;
+  color: #5a4a2a;
+  margin-bottom: 2.1333vw;
+}
+
+#page-game .hand-grid,
+#page-game .modal-hand-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+#page-game .hand-card {
+  position: relative;
+  width: calc(33.333% - 1.6vw);
+  margin-bottom: 1.6vw;
+  background: #fffdf7;
+  border: 0.2667vw solid #e3dccb;
+  border-radius: 1.8667vw;
+  padding: 2.9333vw 0;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#page-game .hand-card--on {
+  background: #fff4e2;
+  border-color: #b06a2a;
+  box-shadow: 0 0.5333vw 1.6vw rgba(176, 106, 42, 0.18);
+}
+
+#page-game .hand-keyword {
+  font-size: 4vw;
+  font-weight: 600;
+  color: #4a3a1a;
+}
+
+#page-game .hand-card--on .hand-keyword {
+  color: #8a4a1a;
+}
+
+#page-game .hand-empty {
+  width: 100%;
+  text-align: center;
+  color: #b0a48a;
+  font-size: 3.4667vw;
+  padding: 2.1333vw 0;
+}
+
+/* 挫折牌 */
+#page-game .event-section {
+  margin-top: 3.2vw;
+  border-left: 1.0667vw solid #b06a2a;
+}
+
+#page-game .event-badge {
+  display: inline-block;
+  background: #b06a2a;
+  color: #fffdf7;
+  font-size: 2.9333vw;
+  padding: 0.5333vw 2.1333vw;
+  border-radius: 2.6667vw;
+}
+
+#page-game .event-name {
+  margin-top: 1.8667vw;
+  font-size: 5.0667vw;
+  font-weight: 700;
+  color: #4a3a1a;
+}
+
+#page-game .event-desc {
+  margin-top: 1.6vw;
+  font-size: 3.7333vw;
+  color: #5a4a2a;
+  line-height: 1.7;
+}
+
+/* 操作区 */
+#page-game .actions {
+  margin-top: 4.2667vw;
+  display: flex;
+  flex-direction: column;
+}
+
+#page-game .btn-refuse {
+  margin-top: 2.6667vw;
+  background: #fffdf7;
+  color: #8a4a1a;
+  border: 0.2667vw solid #b06a2a;
+  border-radius: 6.4vw;
+  padding: 2.9333vw 0;
+  text-align: center;
+  font-size: 4vw;
+}
+
+#page-game .btn-refuse[disabled] {
+  background: #f0ead9;
+  color: #b0a48a;
+  border-color: #e3dccb;
+}
+
+#page-game .footer-link {
+  margin-top: 4.8vw;
+  text-align: center;
+}
+
+#page-game .footer-link span {
+  font-size: 3.2vw;
+  color: #a89a7a;
+}
+
+/* 拒绝弹窗 */
+#page-game .modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(43, 43, 58, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#page-game .modal-box {
+  width: 86%;
+  max-width: 85.3333vw;
+  background: #fffdf7;
+  border-radius: 3.2vw;
+  padding: 4.8vw 3.7333vw;
+  box-sizing: border-box;
+}
+
+#page-game .modal-title {
+  font-size: 4.8vw;
+  font-weight: 700;
+  color: #5a4a2a;
+  text-align: center;
+}
+
+#page-game .modal-desc {
+  margin-top: 1.8667vw;
+  font-size: 3.4667vw;
+  color: #6a5a3a;
+  line-height: 1.6;
+}
+
+#page-game .modal-count {
+  margin-top: 2.1333vw;
+  text-align: center;
+  font-size: 3.7333vw;
+  color: #b06a2a;
+  font-weight: 600;
+}
+
+#page-game .modal-hand-grid {
+  margin-top: 2.6667vw;
+}
+
+#page-game .modal-actions {
+  margin-top: 3.7333vw;
+  display: flex;
+  flex-direction: column;
+}
+
+#page-game .modal-actions button {
+  margin-bottom: 2.4vw;
+}
+
+#page-game .modal-actions button:last-child {
+  margin-bottom: 0;
+}
+
+/* ============ 结算页（原 pages/result/result.wxss，按页面作用域） ============ */
+#page-result .container {
+  padding-top: 4.2667vw;
+}
+
+#page-result .header {
+  margin-bottom: 3.2vw;
+}
+
+#page-result .title {
+  font-size: 5.8667vw;
+  font-weight: 700;
+  color: #5a4a2a;
+  letter-spacing: 0.5333vw;
+}
+
+#page-result .subtitle {
+  margin-top: 1.0667vw;
+  font-size: 3.4667vw;
+  color: #8a7a5a;
+}
+
+#page-result .summary {
+  margin-top: 2.6667vw;
+  display: flex;
+  align-items: baseline;
+  font-size: 3.7333vw;
+  color: #5a4a2a;
+}
+
+#page-result .summary-count {
+  margin: 0 1.0667vw;
+  color: #b06a2a;
+  font-weight: 700;
+  font-size: 5.3333vw;
+}
+
+/* 通用区块 */
+#page-result .section {
+  margin-bottom: 3.2vw;
+}
+
+#page-result .section-title {
+  font-size: 4vw;
+  font-weight: 600;
+  color: #5a4a2a;
+  margin-bottom: 2.1333vw;
+}
+
+#page-result .kept-title {
+  color: #4a7a3a;
+}
+
+#page-result .lost-title {
+  color: #b04a2a;
+}
+
+/* 底牌网格 */
+#page-result .hand-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+#page-result .hand-card {
+  width: calc(33.333% - 1.6vw);
+  margin-bottom: 1.6vw;
+  background: #fffdf7;
+  border: 0.2667vw solid #e3dccb;
+  border-radius: 1.8667vw;
+  padding: 2.9333vw 0;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#page-result .kept-card {
+  border-color: #a8c896;
+  background: #f4faf0;
+}
+
+#page-result .kept-card .hand-keyword {
+  color: #4a7a3a;
+}
+
+#page-result .lost-card {
+  border-color: #e0b8a8;
+  background: #fdf4f0;
+}
+
+#page-result .lost-card .hand-keyword {
+  color: #b04a2a;
+}
+
+#page-result .hand-keyword {
+  font-size: 4vw;
+  font-weight: 600;
+  color: #4a3a1a;
+}
+
+#page-result .hand-empty {
+  width: 100%;
+  text-align: center;
+  color: #b0a48a;
+  font-size: 3.4667vw;
+  padding: 2.1333vw 0;
+}
+
+/* 守住/舍弃 对比两列 */
+#page-result .compare {
+  display: flex;
+  justify-content: space-between;
+}
+
+#page-result .compare-col {
+  width: 48%;
+  margin-bottom: 3.2vw;
+}
+
+/* 复盘文案 */
+#page-result .recap-text {
+  font-size: 3.7333vw;
+  color: #5a4a2a;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+/* 阶段时间标签（承受的苦难列表：标签在红字标题同行左侧） */
+#page-result .journey-line {
+  display: flex;
+  align-items: center;
+}
+
+#page-result .stage-tag {
+  display: inline-block;
+  background: #f0e6d2;
+  color: #8a632b;
+  font-size: 2.9333vw;
+  padding: 0.5333vw 2.1333vw;
+  border-radius: 2.6667vw;
+  margin-right: 2.1333vw;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 操作区 */
+#page-result .actions {
+  margin-top: 1.6vw;
+  display: flex;
+  flex-direction: column;
+}
+
+#page-result .actions button {
+  margin-bottom: 2.6667vw;
+}
+
+#page-result .actions button:last-child {
+  margin-bottom: 0;
+}
+
+/* ============ 规则页（原 pages/rules/rules.wxss，按页面作用域） ============ */
+#page-rules .container {
+  padding-top: 4.2667vw;
+}
+
+#page-rules .header {
+  margin-bottom: 3.2vw;
+}
+
+#page-rules .title {
+  font-size: 5.8667vw;
+  font-weight: 700;
+  color: #5a4a2a;
+  letter-spacing: 0.5333vw;
+}
+
+#page-rules .subtitle {
+  margin-top: 1.0667vw;
+  font-size: 3.4667vw;
+  color: #8a7a5a;
+}
+
+#page-rules .section {
+  margin-bottom: 3.2vw;
+}
+
+#page-rules .section-title {
+  font-size: 4vw;
+  font-weight: 600;
+  color: #5a4a2a;
+  margin-bottom: 1.8667vw;
+}
+
+#page-rules .para {
+  font-size: 3.6vw;
+  color: #5a4a2a;
+  line-height: 1.8;
+  margin-bottom: 1.3333vw;
+}
+
+#page-rules .para:last-child {
+  margin-bottom: 0;
+}
+
+/* 阶段列表 */
+#page-rules .stage-list {
+  margin: 1.6vw 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#page-rules .stage-item {
+  width: 48%;
+  margin-bottom: 1.6vw;
+  background: #fff4e2;
+  border: 0.2667vw solid #e3dccb;
+  border-radius: 1.6vw;
+  padding: 2.1333vw 0;
+  text-align: center;
+  font-size: 3.6vw;
+  color: #8a4a1a;
+  box-sizing: border-box;
+}
+
+/* 二选一区块 */
+#page-rules .choice-block {
+  margin-bottom: 2.6667vw;
+}
+
+#page-rules .choice-block:last-child {
+  margin-bottom: 0;
+}
+
+#page-rules .choice-title {
+  display: inline-block;
+  font-size: 3.7333vw;
+  font-weight: 700;
+  padding: 0.8vw 2.9333vw;
+  border-radius: 2.6667vw;
+  margin-bottom: 1.3333vw;
+}
+
+#page-rules .choice-accept {
+  background: #4a7a3a;
+  color: #fffdf7;
+}
+
+#page-rules .choice-refuse {
+  background: #b04a2a;
+  color: #fffdf7;
+}
+
+/* 提示卡 */
+#page-rules .note-card {
+  background: #fdf8ee;
+}
+
+#page-rules .actions {
+  margin-top: 1.6vw;
+}
+
+#page-rules .nav-btn {
+  display: block;
+  text-align: center;
+}
+
+/* ============ 通用确认弹窗按钮行（showModal 等价实现） ============ */
+.modal-actions--row {
+  display: flex;
+}
+
+.modal-actions--row button {
+  flex: 1;
+  margin-bottom: 0;
+  margin-right: 2.6667vw;
+}
+
+.modal-actions--row button:last-child {
+  margin-right: 0;
+}
